@@ -3,391 +3,212 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Area of Parallelogram — Ganita Prakash Grade 8</title>
+<title>Area of a Parallelogram — Ch. 14</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --paper:#faf8f4; --paper2:#f3f0ea; --paper3:#e8e3d8;
-  --ink:#1c1a16;   --ink2:#4a4640;   --ink3:#8a8580;
-  --rule:#d4cfc5;
-  --teal:#1d6a72;  --teal-bg:#e8f4f5;
-  --rust:#b84a2a;  --rust-bg:#fdf0ec;
-  --gold:#c08030;  --gold-bg:#fdf5e8;
-  --sage:#3a6a48;  --sage-bg:#eaf2ec;
-  --font:'DM Sans',sans-serif;
-  --serif:'Lora',Georgia,serif;
-  --mono:'DM Mono',ui-monospace,monospace;
-  --shadow:0 2px 12px rgba(28,26,22,.08);
+  --bg:#f4f2ec;--paper:#fff;--sand:#e8e4db;--ink:#1a1714;--rule:#ccc8be;
+  --display:'Archivo Black',Impact,sans-serif;--mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
 }
-body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;padding:28px 20px 60px;line-height:1.6;background-image:radial-gradient(circle at 20% 30%,rgba(192,128,48,.04) 0,transparent 50%),radial-gradient(circle at 80% 70%,rgba(29,106,114,.04) 0,transparent 50%)}
-.app{max-width:860px;margin:0 auto}
-
-.header{margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid var(--rule)}
-.chapter-badge{display:inline-flex;align-items:center;gap:8px;background:var(--paper2);border:1.5px solid var(--rule);border-radius:20px;padding:4px 14px 4px 10px;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
-.badge-num{width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;font-size:12px;font-weight:700;font-family:var(--mono);display:flex;align-items:center;justify-content:center}
-h1{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.3px;line-height:1.2;margin-bottom:5px}
-.header-sub{font-size:14px;color:var(--ink2);max-width:560px;line-height:1.55}
-
-.card{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
-.concept{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 16px;margin-bottom:20px;font-family:var(--serif);font-style:italic;font-size:14px;color:#4a3010;line-height:1.65}
-.concept strong{font-style:normal;font-weight:700;color:#3a2008}
-
-/* Canvas wrap */
-.canvas-wrap{background:var(--paper2);border:1.5px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:16px;position:relative;cursor:crosshair;touch-action:none}
-#cvs{display:block;width:100%}
-.canvas-hint{position:absolute;bottom:8px;right:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);background:rgba(250,248,244,.88);padding:3px 10px;border-radius:20px;border:1px solid var(--rule);pointer-events:none}
-
-/* Stats row */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-@media(max-width:480px){.stats-row{grid-template-columns:1fr 1fr}}
-.stat-card{background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:11px 13px}
-.stat-lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink3);margin-bottom:4px}
-.stat-val{font-family:var(--mono);font-size:20px;font-weight:800;line-height:1}
-.stat-card.area{border-color:#8abcaa;background:var(--sage-bg)}
-.stat-card.area .stat-val{color:var(--sage)}
-.stat-card.base .stat-val{color:var(--teal)}
-.stat-card.ht .stat-val{color:var(--gold)}
-
-/* Formula box */
-.formula-box{background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:13px 16px;margin-bottom:14px;font-family:var(--mono);font-size:13.5px;color:var(--ink2);line-height:1.9}
-.formula-box .eq{display:block;color:var(--sage);font-weight:700}
-
-/* Insight */
-.insight{background:var(--gold-bg);border:1px solid #e0c080;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13px;color:#6b4400;line-height:1.65}
-.insight strong{color:#4a2e00}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;padding:0}
+.masthead{border-bottom:3px solid var(--ink);padding:16px 24px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline}
+.m-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.4;white-space:nowrap}
+.m-title{font-family:var(--display);font-size:clamp(22px,5.5vw,48px);line-height:.92;text-align:center;letter-spacing:.02em}
+.m-right{font-family:var(--mono);font-size:10px;opacity:.4;text-align:right;white-space:nowrap}
+@media(max-width:480px){.masthead{grid-template-columns:1fr}.m-tag,.m-right{display:none}}
+.main-layout{display:grid;grid-template-columns:1fr 200px;border-bottom:1px solid var(--rule);min-height:360px}
+@media(max-width:600px){.main-layout{grid-template-columns:1fr}}
+.canvas-wrap{background:#1a1714;position:relative}
+canvas#cvs{display:block;width:100%;touch-action:none;cursor:grab}
+.canvas-hint{padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.25);text-align:center;background:#1a1714}
+.info-panel{border-left:1px solid var(--rule);padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.ip-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.4}
+.stat{background:var(--sand);padding:8px 10px;border-left:3px solid var(--rule);margin-bottom:6px}
+.stat.green-accent{border-left-color:#1a6e42}
+.stat.blue{border-left-color:#1650a8}
+.stat.gold{border-left-color:#c08030}
+.stat.area{border-left-color:#1a6e42;background:#eef6f1}
+.stat-lbl{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
+.stat-val{font-family:var(--mono);font-size:20px;font-weight:600}
+.formula-bar{padding:14px 24px;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.f-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.35}
+.f-eq{font-family:var(--display);font-size:clamp(14px,4vw,22px);letter-spacing:.02em}
+.f-result{font-family:var(--mono);font-size:14px;font-weight:600;color:#1a6e42}
+.insight-row{padding:16px 24px;display:grid;grid-template-columns:3px 1fr;gap:14px}
+.ins-bar{background:var(--ink)}
+.ins-text{font-size:13px;line-height:1.75;color:var(--ink);opacity:.7}
+.ins-text strong{opacity:1}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="header">
-    <div class="chapter-badge"><div class="badge-num">4</div>Chapter 4 · Mensuration</div>
-    <h1>Area of a Parallelogram</h1>
-    <p class="header-sub">Drag the handles to reshape the parallelogram. The dashed rectangle always has the same area — shearing doesn't change it.</p>
+
+<div class="masthead">
+  <div class="m-tag">Ch. 14 · Area &amp; Perimeter</div>
+  <div class="m-title">Area of a Parallelogram</div>
+  <div class="m-right">Grade 8 · Ganita Prakash</div>
+</div>
+
+<div class="formula-bar">
+  <span class="f-label">Formula</span>
+  <span class="f-eq">Area = base × height</span>
+  <span class="f-result" id="f-live">= — sq. units</span>
+</div>
+
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="cvs"></canvas>
+    <div class="canvas-hint">→ base handle · ↕ height handle · ↔ shear handle — watch area stay same when shearing</div>
   </div>
-
-  <div class="card">
-    <div class="concept">
-      <strong>The key idea:</strong> cut the triangle off the left side and move it to the right — the parallelogram becomes a rectangle with the same base and height. So <em>Area = base × height</em>, not base × slant side.
-    </div>
-
-    <div class="canvas-wrap">
-      <canvas id="cvs" height="300"></canvas>
-      <div class="canvas-hint">Drag the coloured handles</div>
-    </div>
-
-    <div class="stats-row">
-      <div class="stat-card base">
-        <div class="stat-lbl">Base (b)</div>
-        <div class="stat-val" id="st-base">—</div>
-      </div>
-      <div class="stat-card ht">
-        <div class="stat-lbl">Height (h)</div>
-        <div class="stat-val" id="st-ht">—</div>
-      </div>
-      <div class="stat-card area">
-        <div class="stat-lbl">Area = b × h</div>
-        <div class="stat-val" id="st-area">—</div>
-      </div>
-    </div>
-
-    <div class="formula-box" id="formula-box">
-      Area = base × height<br>
-      <span class="eq" id="formula-eq">= — × — = —</span>
-    </div>
-
-    <div class="insight">
-      <strong>Try this:</strong> drag the shear handle left and right — the shape tilts but the area doesn't change (base and height stay the same). Now pull the height handle up and down — the area changes immediately. Height is perpendicular distance between the parallel sides, not the slant.
-    </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat blue"><div class="stat-lbl">Base</div><div class="stat-val" id="s-base">—</div></div>
+    <div class="stat gold"><div class="stat-lbl">Height (perpendicular)</div><div class="stat-val" id="s-h">—</div></div>
+    <div class="stat area"><div class="stat-lbl">Area = base × height</div><div class="stat-val" id="s-area">—</div></div>
+    <div class="ip-label" style="margin-top:4px">Steps</div>
+    <div id="steps" style="font-family:var(--mono);font-size:11px;line-height:1.8;opacity:.6"></div>
   </div>
 </div>
 
+<div class="insight-row">
+  <div class="ins-bar"></div>
+  <p class="ins-text"><strong>Shearing doesn't change area.</strong> Cut the triangle off the left side and shift it to the right — the shape becomes a rectangle with the same base and height. So Area = base × height, <em>not</em> base × slant side. Drag the shear handle and watch the area stat stay fixed.</p>
+</div>
+
 <script>
-// ══════════════════════════════════════════
-// STATE  (all in canvas coordinates)
-// ══════════════════════════════════════════
-// Parallelogram defined by:
-//   base: horizontal length (pixels)
-//   ht:   vertical height (pixels)
-//   shear: horizontal offset of the top-left corner from bottom-left (pixels)
-//
-// Bottom-left corner is fixed at (MARGIN, H - MARGIN)
-// Bottom-right: (MARGIN + base, H - MARGIN)
-// Top-left:     (MARGIN + shear, H - MARGIN - ht)
-// Top-right:    (MARGIN + shear + base, H - MARGIN - ht)
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+const cvs = document.getElementById('cvs');
+let W, H, basePx, htPx, shear, ox, oy;
 
-const PR      = Math.min(window.devicePixelRatio || 1, 2);
-const MARGIN  = 60;   // left/bottom padding inside canvas
-const SCALE   = 10;   // px per "unit" — for display
-
-// Handle colours
-const C_BASE  = '#1d6a72';  // teal
-const C_HT    = '#c08030';  // gold
-const C_SHEAR = '#6a4a90';  // violet
-
-let W = 0, H = 0;   // canvas display size (set by layout)
-
-let base  = 200;    // px
-let ht    = 120;    // px
-let shear = 40;     // px (positive = lean right)
-
-let dragging = null;   // null | 'base' | 'ht' | 'shear'
-let dragOffX = 0, dragOffY = 0;
-
-// ══════════════════════════════════════════
-// DRAW
-// ══════════════════════════════════════════
-function draw() {
-  const canvas = document.getElementById('cvs');
-  W = canvas.parentElement.clientWidth;
-  H = 300;
-  canvas.width  = W * PR;
-  canvas.height = H * PR;
-  canvas.style.width  = W + 'px';
-  canvas.style.height = H + 'px';
-  const ctx = canvas.getContext('2d');
-  ctx.resetTransform();
-  ctx.scale(PR, PR);
-
-  // Warm cream background + dot grid
-  ctx.fillStyle = '#f3f0ea';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(180,170,158,.22)';
-  for(let gx = 20; gx < W; gx += 20)
-    for(let gy = 20; gy < H; gy += 20){
-      ctx.beginPath(); ctx.arc(gx, gy, 1.1, 0, Math.PI*2); ctx.fill();
-    }
-
-  // Clamp values so shape stays on canvas
-  const maxBase  = W - MARGIN*2 - Math.abs(shear) - 20;
-  const maxHt    = H - MARGIN*2;
-  base  = Math.max(60,  Math.min(base,  maxBase));
-  ht    = Math.max(40,  Math.min(ht,    maxHt));
-  shear = Math.max(-base*0.6, Math.min(shear, base*0.6));
-
-  const BL = { x: MARGIN, y: H - MARGIN };               // bottom-left
-  const BR = { x: MARGIN + base, y: H - MARGIN };         // bottom-right
-  const TL = { x: MARGIN + shear, y: H - MARGIN - ht };   // top-left
-  const TR = { x: MARGIN + shear + base, y: H-MARGIN-ht };// top-right
-
-  // ── Equivalent rectangle (dashed) ──
-  const RX = Math.min(BL.x, TL.x);
-  ctx.strokeStyle = 'rgba(58,106,72,.3)';
-  ctx.lineWidth   = 1.5;
-  ctx.setLineDash([5,4]);
-  ctx.strokeRect(RX, TL.y, base, ht);
-  ctx.setLineDash([]);
-
-  // ── Cut triangle (left side, filled lightly) ──
-  if(shear > 0){
-    ctx.beginPath();
-    ctx.moveTo(BL.x, BL.y);
-    ctx.lineTo(TL.x, TL.y);
-    ctx.lineTo(BL.x, TL.y);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(58,106,72,.12)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(58,106,72,.35)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4,3]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Arrow hint: "moves to →"
-    ctx.fillStyle = 'rgba(58,106,72,.45)';
-    ctx.font = '11px DM Sans, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('→', BL.x + shear/2, TL.y + ht/2);
-  } else if(shear < 0){
-    ctx.beginPath();
-    ctx.moveTo(BR.x, BR.y);
-    ctx.lineTo(TR.x, TR.y);
-    ctx.lineTo(BR.x, TR.y);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(58,106,72,.12)';
-    ctx.fill();
-    ctx.setLineDash([4,3]);
-    ctx.strokeStyle = 'rgba(58,106,72,.35)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // ── Parallelogram fill ──
-  ctx.beginPath();
-  ctx.moveTo(BL.x, BL.y);
-  ctx.lineTo(BR.x, BR.y);
-  ctx.lineTo(TR.x, TR.y);
-  ctx.lineTo(TL.x, TL.y);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(58,106,72,.16)';
-  ctx.fill();
-  ctx.strokeStyle = '#3a6a48';
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
-
-  // ── Height line ──
-  const hx = MARGIN + shear + base * 0.5;
-  ctx.strokeStyle = C_HT;
-  ctx.lineWidth   = 1.5;
-  ctx.setLineDash([5,3]);
-  ctx.beginPath();
-  ctx.moveTo(hx, BL.y);
-  ctx.lineTo(hx, TL.y);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Right-angle box at bottom of height line
-  const sq = 7;
-  ctx.strokeStyle = 'rgba(192,128,48,.7)';
-  ctx.lineWidth   = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(hx + sq, BL.y);
-  ctx.lineTo(hx + sq, BL.y - sq);
-  ctx.lineTo(hx, BL.y - sq);
-  ctx.stroke();
-
-  // Height label
-  ctx.font = 'bold 11px DM Mono, monospace';
-  ctx.fillStyle = C_HT;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('h=' + fmt1(ht/SCALE), hx + 12, (BL.y + TL.y)/2);
-
-  // ── Base label ──
-  ctx.font = 'bold 11px DM Mono, monospace';
-  ctx.fillStyle = C_BASE;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText('b=' + fmt1(base/SCALE), (BL.x+BR.x)/2, BL.y + 8);
-
-  // ── Handles ──
-  // Base handle: right-bottom corner
-  drawHandle(ctx, BR.x, BR.y, C_BASE, '→ base');
-  // Shear handle: top-left corner
-  drawHandle(ctx, TL.x, TL.y, C_SHEAR, '↔ shear');
-  // Height handle: midpoint of top edge
-  drawHandle(ctx, hx, TL.y, C_HT, '↕ height');
-
-  // ── Panel update ──
-  const bVal = fmt1(base/SCALE);
-  const hVal = fmt1(ht/SCALE);
-  const aVal = fmt2(base/SCALE * ht/SCALE);
-  document.getElementById('st-base').textContent  = bVal + ' u';
-  document.getElementById('st-ht').textContent    = hVal + ' u';
-  document.getElementById('st-area').textContent  = aVal + ' u²';
-  document.getElementById('formula-eq').textContent =
-    '= ' + bVal + ' × ' + hVal + ' = ' + aVal + ' sq. units';
-}
-
-function drawHandle(ctx, x, y, color, tip){
-  // Glow ring
-  ctx.beginPath();
-  ctx.arc(x, y, 13, 0, Math.PI*2);
-  ctx.fillStyle = color + '20';
-  ctx.fill();
-  // Dot
-  ctx.beginPath();
-  ctx.arc(x, y, 8, 0, Math.PI*2);
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  // Tip label
-  ctx.font = 'bold 9.5px DM Sans, sans-serif';
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(tip, x, y - 11);
-}
-
-function fmt1(v){ return v.toFixed(1); }
-function fmt2(v){ return v.toFixed(1); }
-
-// ══════════════════════════════════════════
-// HIT TESTING
-// ══════════════════════════════════════════
-function getHandlePositions(){
-  const BL = { x: MARGIN, y: H - MARGIN };
-  const BR = { x: MARGIN + base, y: H - MARGIN };
-  const TL = { x: MARGIN + shear, y: H - MARGIN - ht };
-  const hx = MARGIN + shear + base*0.5;
-  return {
-    base:  { x: BR.x, y: BR.y },
-    shear: { x: TL.x, y: TL.y },
-    ht:    { x: hx,   y: TL.y },
-  };
-}
-
-function hitTest(mx, my){
-  const handles = getHandlePositions();
-  for(const [name, pos] of Object.entries(handles)){
-    if(Math.hypot(mx - pos.x, my - pos.y) < 20) return name;
-  }
-  return null;
-}
-
-function getPos(e){
-  const rect = document.getElementById('cvs').getBoundingClientRect();
-  const src  = e.touches ? e.touches[0] : e;
-  return { x: src.clientX - rect.left, y: src.clientY - rect.top };
-}
-
-// ══════════════════════════════════════════
-// DRAG
-// ══════════════════════════════════════════
-const canvas = document.getElementById('cvs');
-
-canvas.addEventListener('mousedown', e => {
-  const p = getPos(e);
-  dragging = hitTest(p.x, p.y);
-  dragOffX = p.x; dragOffY = p.y;
-  if(dragging) canvas.style.cursor = 'grabbing';
-});
-window.addEventListener('mousemove', e => {
-  if(!dragging) return;
-  const p = getPos(e);
-  applyDrag(p.x, p.y);
-});
-window.addEventListener('mouseup', () => {
-  dragging = null;
-  canvas.style.cursor = 'crosshair';
-});
-
-canvas.addEventListener('touchstart', e => {
-  const p = getPos(e);
-  dragging = hitTest(p.x, p.y);
-  dragOffX = p.x; dragOffY = p.y;
-  e.preventDefault();
-}, {passive: false});
-window.addEventListener('touchmove', e => {
-  if(!dragging) return;
-  const p = getPos(e);
-  applyDrag(p.x, p.y);
-  e.preventDefault();
-}, {passive: false});
-window.addEventListener('touchend', () => { dragging = null; });
-
-function applyDrag(mx, my){
-  const BL = { x: MARGIN, y: H - MARGIN };
-  if(dragging === 'base'){
-    base = Math.max(60, mx - BL.x);
-  } else if(dragging === 'ht'){
-    ht = Math.max(40, BL.y - my);
-  } else if(dragging === 'shear'){
-    shear = mx - BL.x;
-  }
+function init() {
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ox = W * 0.14; oy = H * 0.82;
+  basePx = Math.round(W * 0.5 / GS) * GS;
+  htPx = Math.round(H * 0.42 / GS) * GS;
+  shear = Math.round(W * 0.1 / GS) * GS;
   draw();
 }
 
-// ══════════════════════════════════════════
-// RESIZE + INIT
-// ══════════════════════════════════════════
-new ResizeObserver(draw).observe(canvas.parentElement);
-draw();
+function snap(v, g) { return Math.round(v / g) * g; }
+function fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+function handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  drawGrid(ctx);
+
+  const BL = { x: ox, y: oy };
+  const BR = { x: ox + basePx, y: oy };
+  const TL = { x: ox + shear, y: oy - htPx };
+  const TR = { x: ox + shear + basePx, y: oy - htPx };
+  const hx = ox + shear + basePx / 2;
+
+  // Equivalent rect (dashed)
+  const rx = Math.min(BL.x, TL.x);
+  ctx.save(); ctx.strokeStyle = 'rgba(100,200,120,0.3)'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+  ctx.strokeRect(rx, TL.y, basePx, htPx); ctx.setLineDash([]); ctx.restore();
+
+  // Cut triangle
+  if (shear > 0) {
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(BL.x, BL.y); ctx.lineTo(TL.x, TL.y); ctx.lineTo(BL.x, TL.y); ctx.closePath();
+    ctx.fillStyle = 'rgba(100,200,120,0.12)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(100,200,120,0.4)'; ctx.lineWidth = 1; ctx.setLineDash([3, 2]); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+  } else if (shear < 0) {
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(BR.x, BR.y); ctx.lineTo(TR.x, TR.y); ctx.lineTo(BR.x, TR.y); ctx.closePath();
+    ctx.fillStyle = 'rgba(100,200,120,0.12)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(100,200,120,0.4)'; ctx.lineWidth = 1; ctx.setLineDash([3, 2]); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+  }
+
+  // Parallelogram fill
+  ctx.beginPath(); ctx.moveTo(BL.x, BL.y); ctx.lineTo(BR.x, BR.y); ctx.lineTo(TR.x, TR.y); ctx.lineTo(TL.x, TL.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(22,110,66,0.2)'; ctx.fill();
+  ctx.strokeStyle = '#3ab870'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // Height line
+  ctx.save(); ctx.strokeStyle = 'rgba(220,160,60,0.75)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+  ctx.beginPath(); ctx.moveTo(hx, oy); ctx.lineTo(hx, oy - htPx); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+
+  // Right angle
+  const s = 8;
+  ctx.strokeStyle = 'rgba(220,160,60,0.6)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(hx + s, oy); ctx.lineTo(hx + s, oy - s); ctx.lineTo(hx, oy - s); ctx.stroke();
+
+  // Labels
+  const base = fmt(basePx / GS), ht = fmt(htPx / GS), area = fmt(base * ht);
+  ctx.font = `600 ${Math.max(10, GS * 0.6)}px 'DM Mono',monospace`;
+  ctx.fillStyle = '#3ab870'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('base = ' + base + ' u', (BL.x + BR.x) / 2, oy + 8);
+  ctx.fillStyle = '#dca03c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('h = ' + ht + ' u', hx + 12, (oy + oy - htPx) / 2);
+
+  handle(ctx, BR.x, BR.y, '#1650a8');
+  handle(ctx, TL.x, TL.y, '#8b4ac0');
+  handle(ctx, hx, TL.y, '#c08030');
+
+  document.getElementById('s-base').textContent = base + ' u';
+  document.getElementById('s-h').textContent = ht + ' u';
+  document.getElementById('s-area').textContent = area + ' u²';
+  document.getElementById('f-live').textContent = '= ' + base + ' × ' + ht + ' = ' + area + ' sq. units';
+  document.getElementById('steps').innerHTML = 'base × height<br>= ' + base + ' × ' + ht + '<br>= <strong>' + area + ' sq. units</strong>';
+}
+
+let drag = null;
+function getXY(e) {
+  const r = cvs.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function hitTest(x, y) {
+  const hx = ox + shear + basePx / 2;
+  const BR = { x: ox + basePx, y: oy };
+  const TL = { x: ox + shear, y: oy - htPx };
+  if (Math.hypot(x - BR.x, y - BR.y) < 18) return 'base';
+  if (Math.hypot(x - hx, y - (oy - htPx)) < 18) return 'ht';
+  if (Math.hypot(x - TL.x, y - TL.y) < 18) return 'shear';
+  return null;
+}
+cvs.addEventListener('mousedown', e => { const p = getXY(e); drag = hitTest(p.x, p.y); });
+cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = getXY(e); drag = hitTest(p.x, p.y); }, { passive: false });
+function move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = getXY(e);
+  if (drag === 'base') basePx = Math.max(GS * 3, Math.min(snap(p.x - ox, GS), W - ox - 20 - Math.abs(shear)));
+  if (drag === 'ht') htPx = Math.max(GS, Math.min(snap(oy - p.y, GS), oy - 20));
+  if (drag === 'shear') shear = Math.max(-basePx * 0.55, Math.min(snap(p.x - ox, GS), basePx * 0.55));
+  draw();
+}
+window.addEventListener('mousemove', move);
+window.addEventListener('touchmove', move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+window.addEventListener('resize', init);
+init();
 </script>
 </body>
 </html>
